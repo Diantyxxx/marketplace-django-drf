@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'frontend',
     'catalog.apps.CatalogConfig',
+    'account.apps.AccountConfig',
 ]
 
 MIDDLEWARE = [
