@@ -1,3 +1,5 @@
 asgiref==3.11.1
+diploma-frontend @ file:///home/dianty/SkillBox/python_django_diploma/diploma-frontend/dist/diploma-frontend-0.6.tar.gz#sha256=3a6b1203724b256946919b4d65b362b005ae6a9e1e93d8d765e96aa6a92764ac
 Django==6.0.3
+pillow==12.1.1
 sqlparse==0.5.5
