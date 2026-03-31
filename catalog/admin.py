@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Product, Review, ProductImage, Tag, Specification
+from .models import Category, Product, Review, ProductImage, Tag, Specification, Sale
 
 
 class ProductImageInline(admin.TabularInline):
@@ -43,3 +43,9 @@ class ReviewAdmin(admin.ModelAdmin):
     list_display = ['product', 'author', 'email', 'text', 'rate', 'date']
     list_filter = ['rate', 'date']
     search_fields = ['text', 'author', 'email']
+
+
+@admin.register(Sale)
+class SaleAdmin(admin.ModelAdmin):
+    list_display = ['product', 'salePrice', 'dateFrom', 'dateTo']
+    list_filter = ['dateFrom', 'dateTo']

@@ -72,3 +72,13 @@ class ProductImage(models.Model):
 
     def __str__(self):
         return f"Image for {self.product.title}"
+
+
+class Sale(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='sales')
+    salePrice = models.DecimalField(max_digits=10, decimal_places=2)
+    dateFrom = models.DateField()
+    dateTo = models.DateField()
+
+    def __str__(self):
+        return f"Sale on {self.product.title}"
