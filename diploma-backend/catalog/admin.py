@@ -31,7 +31,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ['title', 'price', 'count', 'category', 'date']
+    list_display = ['title', 'price', 'count', 'category', 'date', 'limited_edition', 'sort_index']
     inlines = [ProductImageInline]
     filter_horizontal = ['tags', 'specifications']
     list_filter = ['category', 'date', 'tags']
