@@ -44,6 +44,8 @@ class Product(models.Model):
     rating = models.DecimalField(default=0, max_digits=3, decimal_places=1)
     tags = models.ManyToManyField(Tag, related_name='products', blank=True)
     specifications = models.ManyToManyField(Specification, related_name='products', blank=True)
+    sort_index = models.IntegerField(default=0, verbose_name="индекс сортировки")
+    limited_edition = models.BooleanField(default=False, verbose_name="ограниченный тираж")
 
     def __str__(self):
         return self.title

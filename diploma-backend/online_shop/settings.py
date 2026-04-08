@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'frontend',
+    'rest_framework',
+
     'catalog.apps.CatalogConfig',
     'account.apps.AccountConfig',
     'orders.apps.OrdersConfig',
