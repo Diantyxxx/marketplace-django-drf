@@ -23,6 +23,7 @@ urlpatterns = [
     path("", include("frontend.urls")),
     path('admin/', admin.site.urls),
     path('api/', include('catalog.urls')),
+    path('api/', include('account.urls')),
 ]
 
 if settings.DEBUG:
