@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'catalog.apps.CatalogConfig',
     'account.apps.AccountConfig',
     'orders.apps.OrdersConfig',
+    'django_cleanup.apps.CleanupConfig',
 ]
 
 MIDDLEWARE = [

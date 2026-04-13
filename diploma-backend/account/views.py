@@ -86,7 +86,7 @@ class ProfileView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-class ProfileAvatarView(APIView):
+class AvatarUpdateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -110,7 +110,7 @@ class ProfileAvatarView(APIView):
         return Response({"error": "File not found"}, status=status.HTTP_400_BAD_REQUEST)
 
 
-class UpdatePasswordView(APIView):
+class PasswordUpdateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
