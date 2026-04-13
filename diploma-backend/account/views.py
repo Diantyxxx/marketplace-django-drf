@@ -8,6 +8,7 @@ from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from orders.cart import Cart
 from .models import Profile
 from .serializers import ProfileSerializer
 
@@ -53,6 +54,12 @@ class SignInView(APIView):
 
         if user is not None:
             login(request, user)
+            cart = Cart(request)
+            session_cart = request.session.get('cart', {})
+            for p_id, count in session_cart.items():
+                cart.add(p_id, count)
+            request.session['cart'] = {}
+            request.session.modified = True
             return Response(status=status.HTTP_200_OK)
 
         return Response({"error": "Invalid credentials"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
