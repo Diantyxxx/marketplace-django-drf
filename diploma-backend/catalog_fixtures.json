@@ -1,1 +1,1214 @@
-[{"model": "catalog.tag", "pk": 1, "fields": {"name": "SALE"}}, {"model": "catalog.tag", "pk": 2, "fields": {"name": "ECO"}}, {"model": "catalog.tag", "pk": 3, "fields": {"name": "LIMITED"}}, {"model": "catalog.tag", "pk": 4, "fields": {"name": "NEW"}}, {"model": "catalog.specification", "pk": 1, "fields": {"name": "Размер", "value": "XL"}}, {"model": "catalog.specification", "pk": 2, "fields": {"name": "Размер", "value": "S"}}, {"model": "catalog.specification", "pk": 3, "fields": {"name": "Материал", "value": "Натуральная кожа"}}, {"model": "catalog.specification", "pk": 4, "fields": {"name": "Материал", "value": "Металл"}}, {"model": "catalog.specification", "pk": 5, "fields": {"name": "Страна производства", "value": "Япония"}}, {"model": "catalog.specification", "pk": 6, "fields": {"name": "Страна производства", "value": "США"}}, {"model": "catalog.specification", "pk": 7, "fields": {"name": "Страна производства", "value": "Италия"}}, {"model": "catalog.category", "pk": 1, "fields": {"title": "Обувь", "parent": null, "image": "categories/обувь_BbuMcgj.webp", "image_alt": "обувь"}}, {"model": "catalog.category", "pk": 2, "fields": {"title": "Кеды", "parent": 1, "image": "categories/кеды_hQOFs5N.jpg", "image_alt": "кеды"}}, {"model": "catalog.category", "pk": 3, "fields": {"title": "Босоножки", "parent": 1, "image": "categories/босоножки_8KEEcjk.jpeg", "image_alt": "босоножки"}}, {"model": "catalog.category", "pk": 4, "fields": {"title": "Одежда", "parent": null, "image": "categories/одежда.jpeg", "image_alt": "одежда"}}, {"model": "catalog.category", "pk": 5, "fields": {"title": "Верхняя одежда", "parent": 4, "image": "categories/верхняя_одежда.jpeg", "image_alt": "верхняя_одежда"}}, {"model": "catalog.category", "pk": 6, "fields": {"title": "Платье", "parent": 4, "image": "categories/платье.jpeg", "image_alt": "платье"}}, {"model": "catalog.category", "pk": 7, "fields": {"title": "Аксессуары", "parent": null, "image": "categories/аксессуары.webp", "image_alt": "аксессуары"}}, {"model": "catalog.category", "pk": 8, "fields": {"title": "Часы", "parent": 7, "image": "categories/часы.jpeg", "image_alt": "часы"}}, {"model": "catalog.category", "pk": 9, "fields": {"title": "Сумка", "parent": 7, "image": "categories/сумка.jpeg", "image_alt": "сумка"}}, {"model": "catalog.category", "pk": 10, "fields": {"title": "Перчатки", "parent": 7, "image": "categories/перчатки.jpeg", "image_alt": "перчатки"}}, {"model": "catalog.product", "pk": 1, "fields": {"title": "Женские кеды Lamoda", "description": "Женские кеды Lamoda", "fullDescription": "Женские кеды Lamoda", "price": "2000.00", "count": 3, "date": "2026-04-02T09:35:41.334Z", "freeDelivery": false, "category": 2, "rating": "4.5", "sort_index": 3, "limited_edition": false, "tags": [1, 4], "specifications": [1, 6]}}, {"model": "catalog.product", "pk": 2, "fields": {"title": "Кроссовки «Urban Step»", "description": "Кроссовки «Urban Step»", "fullDescription": "Кроссовки «Urban Step»", "price": "1000.00", "count": 1, "date": "2026-04-02T10:49:08.930Z", "freeDelivery": true, "category": 2, "rating": "5.0", "sort_index": 1, "limited_edition": false, "tags": [1, 2], "specifications": [1, 2, 3, 6]}}, {"model": "catalog.product", "pk": 3, "fields": {"title": "Сумка «Vintage Charm»", "description": "Сумка «Vintage Charm»", "fullDescription": "Сумка «Vintage Charm»", "price": "5000.00", "count": 2, "date": "2026-04-02T10:50:11.932Z", "freeDelivery": false, "category": 9, "rating": "4.8", "sort_index": 1, "limited_edition": true, "tags": [3, 4], "specifications": [3, 7]}}, {"model": "catalog.product", "pk": 4, "fields": {"title": "Платье «Summer Breeze»", "description": "Платье «Summer Breeze»", "fullDescription": "Платье «Summer Breeze»", "price": "950.00", "count": 2, "date": "2026-04-02T10:51:05.306Z", "freeDelivery": false, "category": 6, "rating": "4.2", "sort_index": 1, "limited_edition": false, "tags": [1, 4], "specifications": [1, 2, 5]}}, {"model": "catalog.product", "pk": 5, "fields": {"title": "Часы Луч", "description": "Часы Луч", "fullDescription": "Часы Луч", "price": "550.00", "count": 5, "date": "2026-04-02T10:51:46.975Z", "freeDelivery": false, "category": 8, "rating": "4.8", "sort_index": 2, "limited_edition": false, "tags": [4], "specifications": [4, 5]}}, {"model": "catalog.product", "pk": 6, "fields": {"title": "Перчатки Красный закат", "description": "Перчатки Красный закат", "fullDescription": "Перчатки Красный закат", "price": "180.00", "count": 5, "date": "2026-04-02T10:52:41.435Z", "freeDelivery": false, "category": 10, "rating": "4.2", "sort_index": 3, "limited_edition": false, "tags": [1], "specifications": [1, 2, 3, 7]}}, {"model": "catalog.product", "pk": 7, "fields": {"title": "Зимняя куртка Айсберг", "description": "Зимняя куртка Айсберг", "fullDescription": "Зимняя куртка Айсберг", "price": "2800.00", "count": 2, "date": "2026-04-02T10:53:30.463Z", "freeDelivery": true, "category": 5, "rating": "4.9", "sort_index": 3, "limited_edition": false, "tags": [2, 4], "specifications": [1, 2, 6]}}, {"model": "catalog.product", "pk": 8, "fields": {"title": "Босоножки Афродита", "description": "Босоножки Афродита", "fullDescription": "Босоножки Афродита", "price": "890.00", "count": 3, "date": "2026-04-02T10:54:49.113Z", "freeDelivery": false, "category": 3, "rating": "4.7", "sort_index": 1, "limited_edition": false, "tags": [1, 2], "specifications": [1, 2, 6]}}, {"model": "catalog.product", "pk": 9, "fields": {"title": "Босоножки Весенний день", "description": "Босоножки Весенний день", "fullDescription": "Босоножки Весенний день", "price": "740.00", "count": 10, "date": "2026-04-02T10:56:43.423Z", "freeDelivery": false, "category": 3, "rating": "4.7", "sort_index": 2, "limited_edition": false, "tags": [2, 4], "specifications": [1, 2, 3, 6]}}, {"model": "catalog.product", "pk": 10, "fields": {"title": "Пальто Снегурочка", "description": "Пальто Снегурочка", "fullDescription": "Пальто Снегурочка", "price": "2980.00", "count": 12, "date": "2026-04-02T10:57:50.881Z", "freeDelivery": true, "category": 5, "rating": "4.9", "sort_index": 1, "limited_edition": true, "tags": [3, 4], "specifications": [1, 2, 5]}}, {"model": "catalog.product", "pk": 11, "fields": {"title": "Часы Ролекс", "description": "Часы Ролекс", "fullDescription": "Часы Ролекс", "price": "18000.00", "count": 2, "date": "2026-04-02T10:59:18.437Z", "freeDelivery": true, "category": 8, "rating": "4.9", "sort_index": 1, "limited_edition": true, "tags": [3], "specifications": [4, 7]}}, {"model": "catalog.product", "pk": 12, "fields": {"title": "Кроссовки Адидас", "description": "Кроссовки Адидас", "fullDescription": "Кроссовки Адидас", "price": "780.00", "count": 3, "date": "2026-04-02T11:00:29.725Z", "freeDelivery": false, "category": 2, "rating": "5.0", "sort_index": 3, "limited_edition": false, "tags": [1, 2, 4], "specifications": [1, 2, 3, 7]}}, {"model": "catalog.product", "pk": 13, "fields": {"title": "Босоножки Любава", "description": "Босоножки Любава", "fullDescription": "Босоножки Любава", "price": "1200.00", "count": 7, "date": "2026-04-02T11:03:06.174Z", "freeDelivery": false, "category": 3, "rating": "4.2", "sort_index": 3, "limited_edition": false, "tags": [1, 2], "specifications": [1, 2, 3, 7]}}, {"model": "catalog.product", "pk": 14, "fields": {"title": "Плащ женский Санни", "description": "Плащ женский Санни", "fullDescription": "Плащ женский Санни", "price": "1780.00", "count": 2, "date": "2026-04-02T11:04:25.399Z", "freeDelivery": true, "category": 5, "rating": "4.3", "sort_index": 1, "limited_edition": false, "tags": [4], "specifications": [1, 2, 5]}}, {"model": "catalog.product", "pk": 15, "fields": {"title": "Перчатки мужские Богатырь", "description": "Перчатки мужские Богатырь", "fullDescription": "Перчатки мужские Богатырь", "price": "1200.00", "count": 2, "date": "2026-04-02T11:05:47.240Z", "freeDelivery": true, "category": 10, "rating": "4.9", "sort_index": 1, "limited_edition": true, "tags": [3], "specifications": [1, 3, 5]}}, {"model": "catalog.product", "pk": 16, "fields": {"title": "Варежки Белый пух", "description": "Варежки Белый пух", "fullDescription": "Варежки Белый пух", "price": "450.00", "count": 5, "date": "2026-04-02T11:07:12.282Z", "freeDelivery": false, "category": 10, "rating": "5.0", "sort_index": 3, "limited_edition": false, "tags": [4], "specifications": [1, 2, 7]}}, {"model": "catalog.product", "pk": 17, "fields": {"title": "Часы женские Дюймовочка", "description": "Часы женские Дюймовочка", "fullDescription": "Часы женские Дюймовочка", "price": "15500.00", "count": 10, "date": "2026-04-02T11:08:47.039Z", "freeDelivery": true, "category": 8, "rating": "5.0", "sort_index": 1, "limited_edition": true, "tags": [3], "specifications": [4, 7]}}, {"model": "catalog.product", "pk": 18, "fields": {"title": "Сумка Летняя грусть", "description": "Сумка Летняя грусть", "fullDescription": "Сумка Летняя грусть", "price": "1980.00", "count": 3, "date": "2026-04-02T11:11:39.136Z", "freeDelivery": true, "category": 9, "rating": "4.7", "sort_index": 2, "limited_edition": true, "tags": [3, 4], "specifications": [3, 6]}}, {"model": "catalog.product", "pk": 19, "fields": {"title": "Сумка мужская Джентельмен", "description": "Сумка мужская Джентельмен", "fullDescription": "Сумка мужская Джентельмен", "price": "789.00", "count": 7, "date": "2026-04-02T11:12:22.353Z", "freeDelivery": false, "category": 9, "rating": "4.1", "sort_index": 3, "limited_edition": false, "tags": [1, 2, 4], "specifications": [3, 5]}}, {"model": "catalog.product", "pk": 20, "fields": {"title": "Платье Роза", "description": "Платье Роза", "fullDescription": "Платье Роза", "price": "1750.00", "count": 10, "date": "2026-04-02T11:13:02.592Z", "freeDelivery": true, "category": 6, "rating": "4.8", "sort_index": 1, "limited_edition": false, "tags": [1, 4], "specifications": [1, 2, 6]}}, {"model": "catalog.product", "pk": 21, "fields": {"title": "Платье Золушка", "description": "Платье Золушка", "fullDescription": "Платье Золушка", "price": "17500.00", "count": 1, "date": "2026-04-02T11:13:43.453Z", "freeDelivery": true, "category": 6, "rating": "5.0", "sort_index": 3, "limited_edition": true, "tags": [3, 4], "specifications": [1, 2, 5]}}, {"model": "catalog.review", "pk": 1, "fields": {"product": 16, "author": "Tanya", "email": "tanya@mail.ru", "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.", "rate": 5, "date": "2026-04-02T12:08:27.738Z"}}, {"model": "catalog.review", "pk": 2, "fields": {"product": 16, "author": "Petya", "email": "petya@mail.ru", "text": "Замечательные варежки. Теплые. Красивые. Очень долгая доставка.", "rate": 4, "date": "2026-04-02T12:09:08.759Z"}}, {"model": "catalog.review", "pk": 3, "fields": {"product": 16, "author": "Sveta", "email": "sveta@mail.ru", "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.", "rate": 5, "date": "2026-04-02T12:09:39.238Z"}}, {"model": "catalog.review", "pk": 4, "fields": {"product": 16, "author": "Katya", "email": "katya@mail.ru", "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.", "rate": 5, "date": "2026-04-02T12:09:55.779Z"}}, {"model": "catalog.review", "pk": 5, "fields": {"product": 16, "author": "Dasha", "email": "dasha@mail.ru", "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.", "rate": 5, "date": "2026-04-02T12:10:13.348Z"}}, {"model": "catalog.review", "pk": 6, "fields": {"product": 16, "author": "Kolya", "email": "kolya@mail.ru", "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.", "rate": 5, "date": "2026-04-02T12:16:16.005Z"}}, {"model": "catalog.review", "pk": 7, "fields": {"product": 16, "author": "Olga", "email": "olga@mail.ru", "text": "Варежки - супер!", "rate": 5, "date": "2026-04-02T12:18:24.605Z"}}, {"model": "catalog.review", "pk": 8, "fields": {"product": 16, "author": "Gosha", "email": "gosha@mail.ru", "text": "КЛАСС.", "rate": 5, "date": "2026-04-02T12:19:50.937Z"}}, {"model": "catalog.review", "pk": 9, "fields": {"product": 21, "author": "Denis", "email": "denis@mail.ru", "text": "Очень красивое волшебное платье. Но уж очень дорогое.", "rate": 4, "date": "2026-04-02T14:08:33.966Z"}}, {"model": "catalog.review", "pk": 10, "fields": {"product": 21, "author": "Kris", "email": "kris@mail.ru", "text": "Платье супер!!! Стоит всех своих денег!", "rate": 5, "date": "2026-04-02T14:13:37.256Z"}}, {"model": "catalog.review", "pk": 11, "fields": {"product": 8, "author": "Polina", "email": "Polina@mail.ru", "text": "Прекрасные босоножки. Размеры соответствуют заявленным. Быстрая доставка.", "rate": 5, "date": "2026-04-05T07:56:17.032Z"}}, {"model": "catalog.productimage", "pk": 1, "fields": {"product": 1, "image": "products/product_1/кеды_ламода_5dIbERw.jpeg", "alt": ""}}, {"model": "catalog.productimage", "pk": 2, "fields": {"product": 2, "image": "products/product_2/кроссовки_урбан.jpeg", "alt": "кроссовки_урбан"}}, {"model": "catalog.productimage", "pk": 3, "fields": {"product": 3, "image": "products/product_3/сумка.jpeg", "alt": "сумка_винтаж"}}, {"model": "catalog.productimage", "pk": 4, "fields": {"product": 4, "image": "products/product_4/платье.jpeg", "alt": "платье_бриз"}}, {"model": "catalog.productimage", "pk": 5, "fields": {"product": 5, "image": "products/product_5/часы.jpeg", "alt": "часы_луч"}}, {"model": "catalog.productimage", "pk": 6, "fields": {"product": 6, "image": "products/product_6/перчатки.jpeg", "alt": "перчатки"}}, {"model": "catalog.productimage", "pk": 7, "fields": {"product": 7, "image": "products/product_7/верхняя_одежда.jpeg", "alt": "зимняя_куртка_айсберг"}}, {"model": "catalog.productimage", "pk": 8, "fields": {"product": 8, "image": "products/product_8/босоножки_афродита.jpeg", "alt": "босоножки_афродита"}}, {"model": "catalog.productimage", "pk": 9, "fields": {"product": 9, "image": "products/product_9/босоножки.jpeg", "alt": "босоножки_весенний_день"}}, {"model": "catalog.productimage", "pk": 10, "fields": {"product": 10, "image": "products/product_10/пальто_снегурочка.jpeg", "alt": "пальто_снегурочка"}}, {"model": "catalog.productimage", "pk": 11, "fields": {"product": 11, "image": "products/product_11/ролекс.jpeg", "alt": "часы_ролекс"}}, {"model": "catalog.productimage", "pk": 12, "fields": {"product": 12, "image": "products/product_12/кроссовки_адидас.jpeg", "alt": "кроссовки_адидас"}}, {"model": "catalog.productimage", "pk": 13, "fields": {"product": 13, "image": "products/product_13/босоножки_любава.jpeg", "alt": "босоножки_любава"}}, {"model": "catalog.productimage", "pk": 14, "fields": {"product": 14, "image": "products/product_14/плащ_санни.jpeg", "alt": "плащ_санни"}}, {"model": "catalog.productimage", "pk": 15, "fields": {"product": 15, "image": "products/product_15/перчатки_богатырь.jpeg", "alt": "перчатки _богатырь"}}, {"model": "catalog.productimage", "pk": 16, "fields": {"product": 16, "image": "products/product_16/варежки_белый_пух.jpeg", "alt": "варежки_белый_пух"}}, {"model": "catalog.productimage", "pk": 17, "fields": {"product": 17, "image": "products/product_17/часы_дюймовочка.jpeg", "alt": "часы_дюймовочка"}}, {"model": "catalog.productimage", "pk": 18, "fields": {"product": 18, "image": "products/product_18/сумка_летняя_грусть.jpeg", "alt": "сумка_летняя_грусть"}}, {"model": "catalog.productimage", "pk": 19, "fields": {"product": 19, "image": "products/product_19/сумка_джентельмен.jpeg", "alt": "сумка_джентельмен"}}, {"model": "catalog.productimage", "pk": 20, "fields": {"product": 20, "image": "products/product_20/платье_роза.jpeg", "alt": "платье_роза"}}, {"model": "catalog.productimage", "pk": 21, "fields": {"product": 21, "image": "products/product_21/платье_золушка.jpeg", "alt": "платье_золушка"}}, {"model": "catalog.productimage", "pk": 22, "fields": {"product": 21, "image": "products/product_21/платье.jpeg", "alt": "платье_2"}}, {"model": "catalog.productimage", "pk": 23, "fields": {"product": 21, "image": "products/product_21/платье_роза.jpeg", "alt": "платье_3"}}, {"model": "catalog.sale", "pk": 1, "fields": {"product": 1, "salePrice": "1799.00", "dateFrom": "2026-04-01", "dateTo": "2026-04-07"}}, {"model": "catalog.sale", "pk": 2, "fields": {"product": 2, "salePrice": "799.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-09"}}, {"model": "catalog.sale", "pk": 3, "fields": {"product": 4, "salePrice": "655.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-15"}}, {"model": "catalog.sale", "pk": 4, "fields": {"product": 6, "salePrice": "149.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-15"}}, {"model": "catalog.sale", "pk": 5, "fields": {"product": 8, "salePrice": "799.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-14"}}, {"model": "catalog.sale", "pk": 6, "fields": {"product": 12, "salePrice": "699.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-12"}}, {"model": "catalog.sale", "pk": 7, "fields": {"product": 13, "salePrice": "999.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-04"}}, {"model": "catalog.sale", "pk": 8, "fields": {"product": 19, "salePrice": "719.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-14"}}, {"model": "catalog.sale", "pk": 9, "fields": {"product": 20, "salePrice": "1699.00", "dateFrom": "2026-04-02", "dateTo": "2026-04-14"}}]
+[
+  {
+    "model": "catalog.tag",
+    "pk": 1,
+    "fields": {
+      "name": "SALE"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+      "name": "ECO"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+      "name": "LIMITED"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 4,
+    "fields": {
+      "name": "NEW"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 1,
+    "fields": {
+      "name": "Размер",
+      "value": "XL"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 2,
+    "fields": {
+      "name": "Размер",
+      "value": "S"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 3,
+    "fields": {
+      "name": "Материал",
+      "value": "Натуральная кожа"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 4,
+    "fields": {
+      "name": "Материал",
+      "value": "Металл"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 5,
+    "fields": {
+      "name": "Страна производства",
+      "value": "Япония"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 6,
+    "fields": {
+      "name": "Страна производства",
+      "value": "США"
+    }
+  },
+  {
+    "model": "catalog.specification",
+    "pk": 7,
+    "fields": {
+      "name": "Страна производства",
+      "value": "Италия"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "title": "Обувь",
+      "parent": null,
+      "image": "categories/обувь.webp",
+      "image_alt": "обувь"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "title": "Кеды",
+      "parent": 1,
+      "image": "categories/кеды.jpg",
+      "image_alt": "кеды"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+      "title": "Босоножки",
+      "parent": 1,
+      "image": "categories/босоножки.jpeg",
+      "image_alt": "босоножки"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+      "title": "Одежда",
+      "parent": null,
+      "image": "categories/одежда.jpeg",
+      "image_alt": "одежда"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 5,
+    "fields": {
+      "title": "Верхняя одежда",
+      "parent": 4,
+      "image": "categories/верхняя_одежда.jpeg",
+      "image_alt": "верхняя_одежда"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 6,
+    "fields": {
+      "title": "Платье",
+      "parent": 4,
+      "image": "categories/платье.jpeg",
+      "image_alt": "платье"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 7,
+    "fields": {
+      "title": "Аксессуары",
+      "parent": null,
+      "image": "categories/аксессуары.webp",
+      "image_alt": "аксессуары"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 8,
+    "fields": {
+      "title": "Часы",
+      "parent": 7,
+      "image": "categories/часы.jpeg",
+      "image_alt": "часы"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 9,
+    "fields": {
+      "title": "Сумка",
+      "parent": 7,
+      "image": "categories/сумка.jpeg",
+      "image_alt": "сумка"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 10,
+    "fields": {
+      "title": "Перчатки",
+      "parent": 7,
+      "image": "categories/перчатки.jpeg",
+      "image_alt": "перчатки"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+      "title": "Женские кеды Lamoda",
+      "description": "Женские кеды Lamoda",
+      "fullDescription": "Женские кеды Lamoda",
+      "price": "2000.00",
+      "count": 3,
+      "date": "2026-04-02T09:35:41.334Z",
+      "freeDelivery": false,
+      "category": 2,
+      "rating": "4.5",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        1,
+        4
+      ],
+      "specifications": [
+        1,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+      "title": "Кроссовки «Urban Step»",
+      "description": "Кроссовки «Urban Step»",
+      "fullDescription": "Кроссовки «Urban Step»",
+      "price": "1000.00",
+      "count": 1,
+      "date": "2026-04-02T10:49:08.930Z",
+      "freeDelivery": true,
+      "category": 2,
+      "rating": "5.0",
+      "sort_index": 1,
+      "limited_edition": false,
+      "tags": [
+        1,
+        2
+      ],
+      "specifications": [
+        1,
+        2,
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+      "title": "Сумка «Vintage Charm»",
+      "description": "Сумка «Vintage Charm»",
+      "fullDescription": "Сумка «Vintage Charm»",
+      "price": "5000.00",
+      "count": 2,
+      "date": "2026-04-02T10:50:11.932Z",
+      "freeDelivery": false,
+      "category": 9,
+      "rating": "4.8",
+      "sort_index": 1,
+      "limited_edition": true,
+      "tags": [
+        3,
+        4
+      ],
+      "specifications": [
+        3,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+      "title": "Платье «Summer Breeze»",
+      "description": "Платье «Summer Breeze»",
+      "fullDescription": "Платье «Summer Breeze»",
+      "price": "950.00",
+      "count": 2,
+      "date": "2026-04-02T10:51:05.306Z",
+      "freeDelivery": false,
+      "category": 6,
+      "rating": "4.2",
+      "sort_index": 1,
+      "limited_edition": false,
+      "tags": [
+        1,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+      "title": "Часы Луч",
+      "description": "Часы Луч",
+      "fullDescription": "Часы Луч",
+      "price": "550.00",
+      "count": 5,
+      "date": "2026-04-02T10:51:46.975Z",
+      "freeDelivery": false,
+      "category": 8,
+      "rating": "4.8",
+      "sort_index": 2,
+      "limited_edition": false,
+      "tags": [
+        4
+      ],
+      "specifications": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 6,
+    "fields": {
+      "title": "Перчатки Красный закат",
+      "description": "Перчатки Красный закат",
+      "fullDescription": "Перчатки Красный закат",
+      "price": "180.00",
+      "count": 5,
+      "date": "2026-04-02T10:52:41.435Z",
+      "freeDelivery": false,
+      "category": 10,
+      "rating": "4.2",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        1
+      ],
+      "specifications": [
+        1,
+        2,
+        3,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 7,
+    "fields": {
+      "title": "Зимняя куртка Айсберг",
+      "description": "Зимняя куртка Айсберг",
+      "fullDescription": "Зимняя куртка Айсберг",
+      "price": "2800.00",
+      "count": 2,
+      "date": "2026-04-02T10:53:30.463Z",
+      "freeDelivery": true,
+      "category": 5,
+      "rating": "4.9",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        2,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 8,
+    "fields": {
+      "title": "Босоножки Афродита",
+      "description": "Босоножки Афродита",
+      "fullDescription": "Босоножки Афродита",
+      "price": "890.00",
+      "count": 3,
+      "date": "2026-04-02T10:54:49.113Z",
+      "freeDelivery": false,
+      "category": 3,
+      "rating": "4.5",
+      "sort_index": 1,
+      "limited_edition": false,
+      "tags": [
+        1,
+        2
+      ],
+      "specifications": [
+        1,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 9,
+    "fields": {
+      "title": "Босоножки Весенний день",
+      "description": "Босоножки Весенний день",
+      "fullDescription": "Босоножки Весенний день",
+      "price": "740.00",
+      "count": 10,
+      "date": "2026-04-02T10:56:43.423Z",
+      "freeDelivery": false,
+      "category": 3,
+      "rating": "4.7",
+      "sort_index": 2,
+      "limited_edition": false,
+      "tags": [
+        2,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 10,
+    "fields": {
+      "title": "Пальто Снегурочка",
+      "description": "Пальто Снегурочка",
+      "fullDescription": "Пальто Снегурочка",
+      "price": "2980.00",
+      "count": 12,
+      "date": "2026-04-02T10:57:50.881Z",
+      "freeDelivery": true,
+      "category": 5,
+      "rating": "5.0",
+      "sort_index": 1,
+      "limited_edition": true,
+      "tags": [
+        3,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 11,
+    "fields": {
+      "title": "Часы Ролекс",
+      "description": "Часы Ролекс",
+      "fullDescription": "Часы Ролекс",
+      "price": "18000.00",
+      "count": 2,
+      "date": "2026-04-02T10:59:18.437Z",
+      "freeDelivery": true,
+      "category": 8,
+      "rating": "4.9",
+      "sort_index": 1,
+      "limited_edition": true,
+      "tags": [
+        3
+      ],
+      "specifications": [
+        4,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 12,
+    "fields": {
+      "title": "Кроссовки Адидас",
+      "description": "Кроссовки Адидас",
+      "fullDescription": "Кроссовки Адидас",
+      "price": "780.00",
+      "count": 3,
+      "date": "2026-04-02T11:00:29.725Z",
+      "freeDelivery": false,
+      "category": 2,
+      "rating": "5.0",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        1,
+        2,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        3,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 13,
+    "fields": {
+      "title": "Босоножки Любава",
+      "description": "Босоножки Любава",
+      "fullDescription": "Босоножки Любава",
+      "price": "1200.00",
+      "count": 7,
+      "date": "2026-04-02T11:03:06.174Z",
+      "freeDelivery": false,
+      "category": 3,
+      "rating": "4.2",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        1,
+        2
+      ],
+      "specifications": [
+        1,
+        2,
+        3,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 14,
+    "fields": {
+      "title": "Плащ женский Санни",
+      "description": "Плащ женский Санни",
+      "fullDescription": "Плащ женский Санни",
+      "price": "1780.00",
+      "count": 2,
+      "date": "2026-04-02T11:04:25.399Z",
+      "freeDelivery": true,
+      "category": 5,
+      "rating": "4.3",
+      "sort_index": 1,
+      "limited_edition": false,
+      "tags": [
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 15,
+    "fields": {
+      "title": "Перчатки мужские Богатырь",
+      "description": "Перчатки мужские Богатырь",
+      "fullDescription": "Перчатки мужские Богатырь",
+      "price": "1200.00",
+      "count": 2,
+      "date": "2026-04-02T11:05:47.240Z",
+      "freeDelivery": true,
+      "category": 10,
+      "rating": "4.9",
+      "sort_index": 1,
+      "limited_edition": true,
+      "tags": [
+        3
+      ],
+      "specifications": [
+        1,
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 16,
+    "fields": {
+      "title": "Варежки Белый пух",
+      "description": "Варежки Белый пух",
+      "fullDescription": "Варежки Белый пух",
+      "price": "450.00",
+      "count": 5,
+      "date": "2026-04-02T11:07:12.282Z",
+      "freeDelivery": false,
+      "category": 10,
+      "rating": "5.0",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 17,
+    "fields": {
+      "title": "Часы женские Дюймовочка",
+      "description": "Часы женские Дюймовочка",
+      "fullDescription": "Часы женские Дюймовочка",
+      "price": "15500.00",
+      "count": 10,
+      "date": "2026-04-02T11:08:47.039Z",
+      "freeDelivery": true,
+      "category": 8,
+      "rating": "5.0",
+      "sort_index": 1,
+      "limited_edition": true,
+      "tags": [
+        3
+      ],
+      "specifications": [
+        4,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 18,
+    "fields": {
+      "title": "Сумка Летняя грусть",
+      "description": "Сумка Летняя грусть",
+      "fullDescription": "Сумка Летняя грусть",
+      "price": "1980.00",
+      "count": 3,
+      "date": "2026-04-02T11:11:39.136Z",
+      "freeDelivery": true,
+      "category": 9,
+      "rating": "4.7",
+      "sort_index": 2,
+      "limited_edition": true,
+      "tags": [
+        3,
+        4
+      ],
+      "specifications": [
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 19,
+    "fields": {
+      "title": "Сумка мужская Джентельмен",
+      "description": "Сумка мужская Джентельмен",
+      "fullDescription": "Сумка мужская Джентельмен",
+      "price": "789.00",
+      "count": 7,
+      "date": "2026-04-02T11:12:22.353Z",
+      "freeDelivery": false,
+      "category": 9,
+      "rating": "4.1",
+      "sort_index": 3,
+      "limited_edition": false,
+      "tags": [
+        1,
+        2,
+        4
+      ],
+      "specifications": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 20,
+    "fields": {
+      "title": "Платье Роза",
+      "description": "Платье Роза",
+      "fullDescription": "Платье Роза",
+      "price": "1750.00",
+      "count": 10,
+      "date": "2026-04-02T11:13:02.592Z",
+      "freeDelivery": true,
+      "category": 6,
+      "rating": "4.8",
+      "sort_index": 1,
+      "limited_edition": false,
+      "tags": [
+        1,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 21,
+    "fields": {
+      "title": "Платье Золушка",
+      "description": "Платье Золушка",
+      "fullDescription": "Платье Золушка",
+      "price": "17500.00",
+      "count": 1,
+      "date": "2026-04-02T11:13:43.453Z",
+      "freeDelivery": true,
+      "category": 6,
+      "rating": "5.0",
+      "sort_index": 3,
+      "limited_edition": true,
+      "tags": [
+        3,
+        4
+      ],
+      "specifications": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 1,
+    "fields": {
+      "product": 16,
+      "author": "Tanya",
+      "email": "tanya@mail.ru",
+      "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.",
+      "rate": 5,
+      "date": "2026-04-02T12:08:27.738Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 2,
+    "fields": {
+      "product": 16,
+      "author": "Petya",
+      "email": "petya@mail.ru",
+      "text": "Замечательные варежки. Теплые. Красивые. Очень долгая доставка.",
+      "rate": 4,
+      "date": "2026-04-02T12:09:08.759Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 3,
+    "fields": {
+      "product": 16,
+      "author": "Sveta",
+      "email": "sveta@mail.ru",
+      "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.",
+      "rate": 5,
+      "date": "2026-04-02T12:09:39.238Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 4,
+    "fields": {
+      "product": 16,
+      "author": "Katya",
+      "email": "katya@mail.ru",
+      "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.",
+      "rate": 5,
+      "date": "2026-04-02T12:09:55.779Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 5,
+    "fields": {
+      "product": 16,
+      "author": "Dasha",
+      "email": "dasha@mail.ru",
+      "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.",
+      "rate": 5,
+      "date": "2026-04-02T12:10:13.348Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 6,
+    "fields": {
+      "product": 16,
+      "author": "Kolya",
+      "email": "kolya@mail.ru",
+      "text": "Замечательные варежки. Теплые. Красивые. Быстрая доставка.",
+      "rate": 5,
+      "date": "2026-04-02T12:16:16.005Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 7,
+    "fields": {
+      "product": 16,
+      "author": "Olga",
+      "email": "olga@mail.ru",
+      "text": "Варежки - супер!",
+      "rate": 5,
+      "date": "2026-04-02T12:18:24.605Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 8,
+    "fields": {
+      "product": 16,
+      "author": "Gosha",
+      "email": "gosha@mail.ru",
+      "text": "КЛАСС.",
+      "rate": 5,
+      "date": "2026-04-02T12:19:50.937Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 9,
+    "fields": {
+      "product": 21,
+      "author": "Denis",
+      "email": "denis@mail.ru",
+      "text": "Очень красивое волшебное платье. Но уж очень дорогое.",
+      "rate": 4,
+      "date": "2026-04-02T14:08:33.966Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 10,
+    "fields": {
+      "product": 21,
+      "author": "Kris",
+      "email": "kris@mail.ru",
+      "text": "Платье супер!!! Стоит всех своих денег!",
+      "rate": 5,
+      "date": "2026-04-02T14:13:37.256Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 11,
+    "fields": {
+      "product": 8,
+      "author": "Polina",
+      "email": "Polina@mail.ru",
+      "text": "Прекрасные босоножки. Размеры соответствуют заявленным. Быстрая доставка.",
+      "rate": 5,
+      "date": "2026-04-05T07:56:17.032Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 12,
+    "fields": {
+      "product": 20,
+      "author": "hyyh",
+      "email": "hyh@mail.ru",
+      "text": "hyjhty",
+      "rate": 5,
+      "date": "2026-04-05T08:13:43.271Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 13,
+    "fields": {
+      "product": 8,
+      "author": "Администратор",
+      "email": "admin@example.com",
+      "text": "Cool!",
+      "rate": 5,
+      "date": "2026-04-06T10:59:05.831Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 14,
+    "fields": {
+      "product": 8,
+      "author": "Demid",
+      "email": "den@mail.ru",
+      "text": "Fabulous!",
+      "rate": 4,
+      "date": "2026-04-06T10:59:38.278Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 15,
+    "fields": {
+      "product": 8,
+      "author": "Администратор",
+      "email": "admin@example.com",
+      "text": "Very great shoes!",
+      "rate": 4,
+      "date": "2026-04-06T11:04:37.535Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 16,
+    "fields": {
+      "product": 10,
+      "author": "Fedor Pavlov",
+      "email": "admin@mail.ru",
+      "text": "Шикарное пальто!!",
+      "rate": 5,
+      "date": "2026-04-08T12:01:10.269Z"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "image": "products/product_1/кеды_ламода.jpeg",
+      "alt": ""
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 2,
+    "fields": {
+      "product": 2,
+      "image": "products/product_2/кроссовки_урбан.jpeg",
+      "alt": "кроссовки_урбан"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 3,
+    "fields": {
+      "product": 3,
+      "image": "products/product_3/сумка.jpeg",
+      "alt": "сумка_винтаж"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 4,
+    "fields": {
+      "product": 4,
+      "image": "products/product_4/платье.jpeg",
+      "alt": "платье_бриз"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 5,
+    "fields": {
+      "product": 5,
+      "image": "products/product_5/часы.jpeg",
+      "alt": "часы_луч"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 6,
+    "fields": {
+      "product": 6,
+      "image": "products/product_6/перчатки.jpeg",
+      "alt": "перчатки"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 7,
+    "fields": {
+      "product": 7,
+      "image": "products/product_7/верхняя_одежда.jpeg",
+      "alt": "зимняя_куртка_айсберг"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 8,
+    "fields": {
+      "product": 8,
+      "image": "products/product_8/босоножки_афродита.jpeg",
+      "alt": "босоножки_афродита"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 9,
+    "fields": {
+      "product": 9,
+      "image": "products/product_9/босоножки.jpeg",
+      "alt": "босоножки_весенний_день"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 10,
+    "fields": {
+      "product": 10,
+      "image": "products/product_10/пальто_снегурочка.jpeg",
+      "alt": "пальто_снегурочка"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 11,
+    "fields": {
+      "product": 11,
+      "image": "products/product_11/ролекс.jpeg",
+      "alt": "часы_ролекс"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 12,
+    "fields": {
+      "product": 12,
+      "image": "products/product_12/кроссовки_адидас.jpeg",
+      "alt": "кроссовки_адидас"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 13,
+    "fields": {
+      "product": 13,
+      "image": "products/product_13/босоножки_любава.jpeg",
+      "alt": "босоножки_любава"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 14,
+    "fields": {
+      "product": 14,
+      "image": "products/product_14/плащ_санни.jpeg",
+      "alt": "плащ_санни"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 15,
+    "fields": {
+      "product": 15,
+      "image": "products/product_15/перчатки_богатырь.jpeg",
+      "alt": "перчатки _богатырь"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 16,
+    "fields": {
+      "product": 16,
+      "image": "products/product_16/варежки_белый_пух.jpeg",
+      "alt": "варежки_белый_пух"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 17,
+    "fields": {
+      "product": 17,
+      "image": "products/product_17/часы_дюймовочка.jpeg",
+      "alt": "часы_дюймовочка"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 18,
+    "fields": {
+      "product": 18,
+      "image": "products/product_18/сумка_летняя_грусть.jpeg",
+      "alt": "сумка_летняя_грусть"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 19,
+    "fields": {
+      "product": 19,
+      "image": "products/product_19/сумка_джентельмен.jpeg",
+      "alt": "сумка_джентельмен"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 20,
+    "fields": {
+      "product": 20,
+      "image": "products/product_20/платье_роза.jpeg",
+      "alt": "платье_роза"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 21,
+    "fields": {
+      "product": 21,
+      "image": "products/product_21/платье_золушка.jpeg",
+      "alt": "платье_золушка"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 22,
+    "fields": {
+      "product": 21,
+      "image": "products/product_21/платье.jpeg",
+      "alt": "платье_2"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 23,
+    "fields": {
+      "product": 21,
+      "image": "products/product_21/платье_роза.jpeg",
+      "alt": "платье_3"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "salePrice": "1799.00",
+      "dateFrom": "2026-04-01",
+      "dateTo": "2026-04-07"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 2,
+    "fields": {
+      "product": 2,
+      "salePrice": "799.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-09"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 3,
+    "fields": {
+      "product": 4,
+      "salePrice": "655.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-15"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 4,
+    "fields": {
+      "product": 6,
+      "salePrice": "149.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-15"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 5,
+    "fields": {
+      "product": 8,
+      "salePrice": "799.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-14"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 6,
+    "fields": {
+      "product": 12,
+      "salePrice": "699.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-12"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 7,
+    "fields": {
+      "product": 13,
+      "salePrice": "999.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-04"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 8,
+    "fields": {
+      "product": 19,
+      "salePrice": "719.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-14"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 9,
+    "fields": {
+      "product": 20,
+      "salePrice": "1699.00",
+      "dateFrom": "2026-04-02",
+      "dateTo": "2026-04-14"
+    }
+  }
+]

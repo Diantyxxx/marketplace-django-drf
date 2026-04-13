@@ -1,9 +1,12 @@
-from django.db.models import Count, Sum
+from django.db import transaction
+from django.db.models import Count, Sum, Avg
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.generics import ListAPIView
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -84,18 +87,34 @@ class ProductViewSet(ModelViewSet):
 
         return queryset.order_by(order_by)
 
+    def get_permissions(self):
+        if self.action == 'create_review':
+            return [IsAuthenticated()]
+        if self.action in ['create', 'update', 'partial_update', 'destroy']:
+            return [IsAdminUser()]
+        return [AllowAny()]
+
     @action(detail=True, methods=['post'], url_path='reviews')
     def create_review(self, request, pk=None):
         product = self.get_object()
-        serializer = ReviewSerializer(data=request.data)
+        data = request.data.copy()
+
+        if request.user.is_authenticated:
+            data['author'] = request.user.profile.fullName or request.user.username
+            data['email'] = request.user.email or request.user.profile.email
+
+        serializer = ReviewSerializer(data=data)
 
         if serializer.is_valid():
-            serializer.save(product=product)
+            with transaction.atomic():
+                serializer.save(product=product)
+                product.rating = product.reviews.aggregate(Avg('rate'))['rate__avg'] or 0
+                product.save()
 
             reviews = Review.objects.filter(product=product).order_by('-date')
             return Response(ReviewSerializer(reviews, many=True).data)
 
-        return Response(serializer.errors, status=400)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     @action(detail=False, methods=['get'])
     def banners(self, request):
@@ -120,6 +139,8 @@ class ProductViewSet(ModelViewSet):
 
 
 class CategoryListView(APIView):
+    permission_classes = [AllowAny]
+
     def get(self, request):
         categories = Category.objects.filter(parent__isnull=True).prefetch_related('subcategories')
         serializer = CategorySerializer(categories, many=True)
@@ -129,6 +150,7 @@ class CategoryListView(APIView):
 class SalesView(ListAPIView):
     serializer_class = SaleSerializer
     pagination_class = CatalogPagination
+    permission_classes = [AllowAny]
 
     def get_queryset(self):
         return (
@@ -141,6 +163,8 @@ class SalesView(ListAPIView):
 
 
 class TagListView(APIView):
+    permission_classes = [AllowAny]
+
     def get(self, request):
         category_id = request.query_params.get('category')
 
