@@ -19,11 +19,16 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
+from orders.views import PaymentView
+
 urlpatterns = [
+    # чтобы работало перенаправление на страницу с генерацией номера карты
+    path("payment/<int:pk>/", PaymentView.as_view(), name="payment-detail"),
     path("", include("frontend.urls")),
     path('admin/', admin.site.urls),
     path('api/', include('catalog.urls')),
     path('api/', include('account.urls')),
+    path('api/', include('orders.urls')),
 ]
 
 if settings.DEBUG:
