@@ -3,25 +3,55 @@ import random
 from django.contrib.auth import authenticate, login
 from django.db import transaction
 from django.shortcuts import get_object_or_404, render
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from catalog.models import Product
-from .cart import Cart
-from .models import Order, OrderItem, DeliverySettings
-from .serializers import BasketItemSerializer, OrderSerializer
+from orders.cart import Cart
+from orders.models import DeliverySettings, Order, OrderItem
+from orders.serializers import BasketItemSerializer, OrderSerializer
 
 
 class BasketView(APIView):
+    """Контроллер для управления корзиной покупок."""
     permission_classes = [AllowAny]
+    serializer_class = BasketItemSerializer
 
+    @extend_schema(
+        summary='Получить состав корзины',
+        description='Возвращает список товаров в корзине. '
+                    'Данные берутся из БД для авторизованных пользователей '
+                    'или из сессии для анонимов.',
+        responses={200: BasketItemSerializer(many=True)}
+    )
     def get(self, request):
         cart = Cart(request)
         serializer = BasketItemSerializer(cart.get_items_data(), many=True)
         return Response(serializer.data)
 
+    @extend_schema(
+        summary='Добавить товар в корзину',
+        description='Добавляет товар в корзину или увеличивает его количество. '
+                    'Возвращает обновленный состав корзины.',
+        request={
+            'application/json': {
+                'type': 'object',
+                'properties': {
+                    'id': {'type': 'integer', 'description': 'ID товара'},
+                    'count': {
+                        'type': 'integer',
+                        'default': 1,
+                        'description': 'Количество',
+                    },
+                },
+                'required': ['id'],
+            },
+        },
+        responses={200: BasketItemSerializer(many=True)}
+    )
     def post(self, request):
         cart = Cart(request)
         product_id = request.data.get('id')
@@ -31,6 +61,26 @@ class BasketView(APIView):
         serializer = BasketItemSerializer(cart.get_items_data(), many=True)
         return Response(serializer.data)
 
+    @extend_schema(
+        summary='Удалить товар или уменьшить количество',
+        description='Уменьшает количество товара в корзине. '
+                    'Если количество становится <= 0, товар удаляется.',
+        request={
+            'application/json': {
+                'type': 'object',
+                'properties': {
+                    'id': {'type': 'integer', 'description': 'ID товара'},
+                    'count': {
+                        'type': 'integer',
+                        'default': 1,
+                        'description': 'Сколько единиц убрать',
+                    },
+                },
+                'required': ['id'],
+            },
+        },
+        responses={200: BasketItemSerializer(many=True)}
+    )
     def delete(self, request):
         cart = Cart(request)
         product_id = request.data.get('id')
@@ -42,26 +92,51 @@ class BasketView(APIView):
 
 
 class OrderView(APIView):
+    """Контроллер для создания заказов и просмотра истории."""
+    serializer_class = OrderSerializer
+
     def get_permissions(self):
         if self.request.method == 'POST':
             return [AllowAny()]
         return [IsAuthenticated()]
 
+    @extend_schema(
+        summary='История заказов',
+        description='Возвращает список всех активных заказов пользователя '
+                    '(кроме статуса "корзина").',
+        responses={200: OrderSerializer(many=True)}
+    )
     def get(self, request):
         orders = (Order.objects
-                  .filter(user=request.user)
+                  .filter(user=request.user, active=True)
                   .exclude(status='cart')
                   .prefetch_related('products__product__images')
                   .order_by('-createdAt'))
         serializer = OrderSerializer(orders, many=True)
         return Response(serializer.data)
 
+    @extend_schema(
+        summary='Создать заказ из корзины',
+        description=(
+                'Преобразует текущую корзину (из сессии или БД) в заказ. '
+                'Фиксирует цены товаров на момент создания. '
+                'Возвращает ID нового заказа.'
+        ),
+        request=None,
+        responses={
+            200: {'type': 'object', 'properties': {'orderId': {'type': 'integer'}}},
+            400: {'type': 'object', 'properties': {'error': {'type': 'string'}}},
+        }
+    )
     def post(self, request):
         cart = Cart(request)
         cart_items = cart.get_items_data()
 
         if not cart_items:
-            return Response({"error": "Корзина пуста"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                {'error': 'Корзина пуста'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         with transaction.atomic():
             if request.user.is_authenticated:
@@ -71,7 +146,7 @@ class OrderView(APIView):
                     order = Order.objects.create(user=request.user, status='cart')
 
                 # Обновляем цены на актуальные перед оформлением
-                for item in order.products.select_related('product'):
+                for item in order.products.select_related('product'):  # noqa
                     item.price = item.product.price
                     item.save()
             else:
@@ -86,21 +161,41 @@ class OrderView(APIView):
                     )
                 cart.clear()
 
-            items = order.products.all()
+            items = order.products.all()  # noqa
             order.totalCost = sum(item.price * item.count for item in items)
             order.save()
 
-        return Response({"orderId": order.pk})
+        return Response({'orderId': order.pk})
 
 
 class OrderDetailView(APIView):
+    """Детальная информация о заказе и заполнение данных при оформлении."""
+    serializer_class = OrderSerializer
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        summary='Получить детали заказа',
+        description='Возвращает полную информацию о заказе. '
+                    'Доступно только владельцу заказа.',
+        responses={
+            200: OrderSerializer,
+            403: {'type': 'object', 'properties': {'error': {'type': 'string'}}},
+            404: {'type': 'object', 'description': 'Заказ не найден'},
+        }
+    )
     def get(self, request, pk):
-        order = get_object_or_404(Order.objects.prefetch_related('products__product__images'), pk=pk)
+        order = get_object_or_404(
+            Order.objects
+            .filter(active=True)
+            .prefetch_related('products__product__images'),
+            pk=pk,
+        )
 
         if order.user is not None and order.user != request.user:
-            return Response({"error": "Доступ запрещен"}, status=status.HTTP_403_FORBIDDEN)
+            return Response(
+                {'error': 'Доступ запрещен'},
+                status=status.HTTP_403_FORBIDDEN,
+            )
 
         if request.user.is_authenticated and not order.fullName:
             profile = getattr(request.user, 'profile', None)
@@ -112,13 +207,53 @@ class OrderDetailView(APIView):
         serializer = OrderSerializer(order)
         return Response(serializer.data)
 
+    @extend_schema(
+        summary='Подтверждение оформления заказа',
+        description='Заполняет контактные данные, адрес и способ доставки. '
+                    'Поддерживает авторизацию "на лету".',
+        request={
+            'application/json': {
+                'type': 'object',
+                'properties': {
+                    'fullName': {'type': 'string'},
+                    'email': {'type': 'string'},
+                    'phone': {'type': 'string'},
+                    'city': {'type': 'string'},
+                    'address': {'type': 'string'},
+                    'deliveryType': {'type': 'string', 'enum': ['ordinary', 'express']},
+                    'paymentType': {'type': 'string', 'enum': ['online', 'someone']},
+                    'username': {
+                        'type': 'string',
+                        'description': 'Для авторизации анонима',
+                    },
+                    'password': {
+                        'type': 'string',
+                        'description': 'Для авторизации анонима',
+                    },
+                },
+            },
+        },
+        responses={
+            200: {'type': 'object', 'properties': {'orderId': {'type': 'integer'}}},
+            400: {'type': 'object', 'properties': {'error': {'type': 'string'}}},
+            404: {'type': 'object', 'description': 'Заказ не найден'},
+        }
+    )
     def post(self, request, pk):
         with transaction.atomic():
             order = get_object_or_404(Order.objects.select_for_update(), pk=pk)
             data = request.data
 
-            if not request.user.is_authenticated and data.get('username') and data.get('password'):
-                user = authenticate(request, username=data.get('username'), password=data.get('password'))
+            if (
+                    not request.user.is_authenticated
+                    and data.get('username')
+                    and data.get('password')
+            ):
+                user = authenticate(
+                    request,
+                    username=data.get('username'),
+                    password=data.get('password'),
+                )
                 if user:
                     login(request, user)
                     order.user = user
@@ -129,19 +264,24 @@ class OrderDetailView(APIView):
                         cart.add(p_id, count)
                     request.session['cart'] = {}
                 else:
-                    return Response({"error": "Invalid credentials"}, status=400)
+                    return Response({'error': 'Invalid credentials'}, status=400)
 
             elif request.user.is_authenticated and order.user is None:
                 order.user = request.user
 
             # 1. Проверка остатков и списание (только если заказ еще в корзине)
             if order.status == 'cart':
-                items = order.products.select_related('product').all()
+                items = order.products.select_related('product').all()  # noqa
                 for item in items:
-                    product = Product.objects.select_for_update().get(pk=item.product.pk)
+                    product = (
+                        Product.objects
+                        .select_for_update()
+                        .get(pk=item.product.pk)
+                    )
                     if product.count < item.count:
                         return Response(
-                            {"error": f"Товар '{product.title}' закончился (доступно: {product.count})"},
+                            {'error': f'Товар "{product.title}" '
+                                      f'закончился (доступно: {product.count})'},
                             status=status.HTTP_400_BAD_REQUEST
                         )
                     product.count -= item.count
@@ -155,7 +295,7 @@ class OrderDetailView(APIView):
             )
 
             # Считаем чистую стоимость товаров
-            items = order.products.all()
+            items = order.products.all()  # noqa
             products_cost = sum(item.price * item.count for item in items)
 
             # Проверяем, есть ли хоть один товар с платной доставкой
@@ -189,26 +329,54 @@ class OrderDetailView(APIView):
             order.status = 'pending'
             order.save()
 
-        return Response({"orderId": order.pk}, status=status.HTTP_200_OK)
+        return Response({'orderId': order.pk}, status=status.HTTP_200_OK)
 
 
 class PaymentView(APIView):
-    def get(self, request, pk):
-        order = get_object_or_404(Order, pk=pk)
-        template = "frontend/paymentsomeone.html" if order.paymentType == 'someone' else "frontend/payment.html"
-        return render(request, template, {"pk": pk})
+    """Обработка платежей."""
 
+    @extend_schema(exclude=True)
+    def get(self, request, pk):
+        order = get_object_or_404(Order.objects.filter(active=True), pk=pk)
+        template = ('frontend/paymentsomeone.html'
+                    if order.paymentType == 'someone'
+                    else 'frontend/payment.html')
+        return render(request, template, {'pk': pk})
+
+    @extend_schema(
+        summary='Оплата заказа',
+        description='Имитация оплаты. '
+                    'Проверяет номер счета на четность и отсутствие нуля в конце.',
+        request={
+            'application/json': {
+                'type': 'object',
+                'properties': {
+                    'number': {'type': 'string', 'example': '12345678'},
+                    'name': {'type': 'string'},
+                    'month': {'type': 'string'},
+                    'year': {'type': 'string'},
+                    'code': {'type': 'string'},
+                },
+                'required': ['number'],
+            },
+        },
+        responses={
+            200: None,
+            400: {'type': 'object', 'properties': {'error': {'type': 'string'}}},
+            404: None,
+        }
+    )
     def post(self, request, pk):
         try:
-            order = Order.objects.get(pk=pk)
+            order = Order.objects.get(pk=pk, active=True)
         except Order.DoesNotExist:
             return Response(status=status.HTTP_404_NOT_FOUND)
 
         number = str(request.data.get('number', ''))
-        name = request.data.get('name')
-        month = request.data.get('month')
-        year = request.data.get('year')
-        code = request.data.get('code')
+        name = request.data.get('name')  # noqa
+        month = request.data.get('month')  # noqa
+        year = request.data.get('year')  # noqa
+        code = request.data.get('code')  # noqa
 
         try:
             num_int = int(number)
@@ -218,15 +386,18 @@ class PaymentView(APIView):
                 order.save()
                 return Response(status=status.HTTP_200_OK)
             else:
-                raise ValueError("Некорректный номер")
+                raise ValueError('Некорректный номер')
         except (ValueError, TypeError):
             order.status = 'payment_error'
             errors = [
-                "Недостаточно средств",
-                "Сервер банка недоступен",
-                "Превышен лимит операций",
-                "Некорректный номер счета"
+                'Недостаточно средств',
+                'Сервер банка недоступен',
+                'Превышен лимит операций',
+                'Некорректный номер счета'
             ]
             order.payment_error = random.choice(errors)
             order.save()
-            return Response({"error": order.payment_error}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                {'error': order.payment_error},
+                status=status.HTTP_400_BAD_REQUEST,
+            )

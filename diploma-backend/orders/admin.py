@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from .models import OrderItem, Order, DeliverySettings
+from catalog.admin import SoftDeleteAdmin
+from orders.models import DeliverySettings, Order, OrderItem
 
 
 class OrderItemInline(admin.TabularInline):
@@ -10,11 +11,16 @@ class OrderItemInline(admin.TabularInline):
 
 
 @admin.register(Order)
-class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'fullName', 'totalCost', 'status', 'createdAt')
-    list_filter = ('status', 'deliveryType', 'paymentType')
-    search_fields = ('fullName', 'email')
+class OrderAdmin(SoftDeleteAdmin):
+    list_display = ('id', 'fullName', 'totalCost', 'status', 'active', 'createdAt')
+    list_editable = ('status', 'active')
+    list_filter = ('status', 'active', 'deliveryType', 'paymentType')
+    search_fields = ('fullName', 'email', 'phone')
     inlines = [OrderItemInline]
+
+    def has_delete_permission(self, request, obj=None):
+        # Запрещаем физическое удаление из БД
+        return False
 
 
 @admin.register(DeliverySettings)

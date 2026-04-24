@@ -54,24 +54,6 @@
     }
   },
   {
-    "model": "orders.order",
-    "pk": 4,
-    "fields": {
-      "createdAt": "2026-04-13T17:16:32.988Z",
-      "user": 1,
-      "fullName": "",
-      "email": "",
-      "phone": "",
-      "city": "",
-      "address": "",
-      "deliveryType": "ordinary",
-      "paymentType": "online",
-      "totalCost": "0.00",
-      "status": "cart",
-      "payment_error": null
-    }
-  },
-  {
     "model": "orders.orderitem",
     "pk": 67,
     "fields": {

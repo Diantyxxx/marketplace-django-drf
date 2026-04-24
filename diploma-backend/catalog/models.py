@@ -25,8 +25,13 @@ class Category(models.Model):
         blank=True,
         related_name='subcategories'
     )
-    image = models.ImageField(upload_to='categories/', null=True, blank=True, verbose_name='src')
+    image = models.ImageField(
+        upload_to='categories/',
+        null=True, blank=True,
+        verbose_name='src'
+    )
     image_alt = models.CharField(max_length=255, blank=True, verbose_name='alt')
+    active = models.BooleanField(default=True, verbose_name='Активен (не удален)')
 
     def __str__(self):
         return self.title
@@ -40,19 +45,35 @@ class Product(models.Model):
     count = models.IntegerField(default=0)
     date = models.DateTimeField(auto_now_add=True)
     freeDelivery = models.BooleanField(default=False)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products')
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.CASCADE,
+        related_name='products'
+    )
     rating = models.DecimalField(default=0, max_digits=3, decimal_places=1)
     tags = models.ManyToManyField(Tag, related_name='products', blank=True)
-    specifications = models.ManyToManyField(Specification, related_name='products', blank=True)
-    sort_index = models.IntegerField(default=0, verbose_name="индекс сортировки")
-    limited_edition = models.BooleanField(default=False, verbose_name="ограниченный тираж")
+    specifications = models.ManyToManyField(
+        Specification,
+        related_name='products',
+        blank=True
+    )
+    sort_index = models.IntegerField(default=0, verbose_name='индекс сортировки')
+    limited_edition = models.BooleanField(
+        default=False,
+        verbose_name='ограниченный тираж'
+    )
+    active = models.BooleanField(default=True, verbose_name='Активен (не удален)')
 
     def __str__(self):
         return self.title
 
 
 class Review(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='reviews'
+    )
     author = models.CharField(max_length=255)
     email = models.EmailField()
     text = models.TextField()
@@ -60,7 +81,7 @@ class Review(models.Model):
     date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Review by {self.author} for {self.product.title}"
+        return f'Review by {self.author} for {self.product.title}'
 
 
 def product_image_directory_path(instance, filename):
@@ -68,12 +89,19 @@ def product_image_directory_path(instance, filename):
 
 
 class ProductImage(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
-    image = models.ImageField(upload_to=product_image_directory_path, verbose_name='src')
-    alt = models.CharField(max_length=255, help_text="описание изображения", blank=True)
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='images'
+    )
+    image = models.ImageField(
+        upload_to=product_image_directory_path,
+        verbose_name='src'
+    )
+    alt = models.CharField(max_length=255, help_text='описание изображения', blank=True)
 
     def __str__(self):
-        return f"Image for {self.product.title}"
+        return f'Image for {self.product.title}'
 
 
 class Sale(models.Model):
@@ -83,4 +111,4 @@ class Sale(models.Model):
     dateTo = models.DateField()
 
     def __str__(self):
-        return f"Sale on {self.product.title}"
+        return f'Sale on {self.product.title}'

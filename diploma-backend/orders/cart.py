@@ -2,7 +2,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 
 from catalog.models import Product
-from .models import Order, OrderItem
+from orders.models import Order, OrderItem
 
 
 class Cart:
@@ -22,11 +22,14 @@ class Cart:
     def add(self, product_id, count=1):
         if self.request.user.is_authenticated:
             with transaction.atomic():
-                product = get_object_or_404(Product.objects.select_for_update(), id=product_id)
+                product = get_object_or_404(
+                    Product.objects.select_for_update(),
+                    id=product_id,
+                )
                 item, created = OrderItem.objects.get_or_create(
                     order=self.order_cart,
                     product=product,
-                    defaults={'price': product.price, 'count': 0}
+                    defaults={'price': product.price, 'count': 0},
                 )
                 item.count += count
                 item.price = product.price
@@ -43,7 +46,10 @@ class Cart:
         if self.request.user.is_authenticated:
             try:
                 with transaction.atomic():
-                    item = OrderItem.objects.select_for_update().get(order=self.order_cart, product_id=product_id)
+                    item = OrderItem.objects.select_for_update().get(
+                        order=self.order_cart,
+                        product_id=product_id,
+                    )
                     item.count -= count
                     if item.count <= 0:
                         item.delete()
@@ -67,7 +73,7 @@ class Cart:
         # Если всё же нужна ручная очистка в БД:
         if self.request.user.is_authenticated:
             with transaction.atomic():
-                self.order_cart.products.all().delete()
+                self.order_cart.products.all().delete()  # noqa
         else:
             if 'cart' in self.session:
                 del self.session['cart']
@@ -76,7 +82,7 @@ class Cart:
     def get_items_data(self):
         if self.request.user.is_authenticated:
             return (
-                self.order_cart.products
+                self.order_cart.products  # noqa
                 .select_related('product')
                 .prefetch_related('product__images')
                 .all()
