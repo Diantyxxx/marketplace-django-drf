@@ -1,33 +1,15 @@
 [
   {
     "model": "auth.user",
-    "pk": 1,
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$ismLf0VVrDlEnNMdoSsThF$taADUV1Izv+8/4ECqayjDW+n8HoUKIzXf5X4Uvn9h3U=",
-      "last_login": "2026-04-10T08:53:51.282Z",
-      "is_superuser": true,
-      "username": "admin",
-      "first_name": "",
-      "last_name": "",
-      "email": "admin@example.com",
-      "is_staff": true,
-      "is_active": true,
-      "date_joined": "2026-03-31T13:47:19.729Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "auth.user",
     "pk": 2,
     "fields": {
       "password": "pbkdf2_sha256$1200000$ywfm9aKVUzCSOqmKkWABtB$1mZV0ngoruEojH4OBD+IZK3hIJ6H3ZmIlpbVc414jxo=",
       "last_login": "2026-04-08T12:09:49.648Z",
       "is_superuser": false,
       "username": "tanya",
-      "first_name": "",
-      "last_name": "",
-      "email": "",
+      "first_name": "Tatsiana",
+      "last_name": "Popova",
+      "email": "tanya_s@mail.ru",
       "is_staff": false,
       "is_active": true,
       "date_joined": "2026-04-06T09:09:23.192Z",
@@ -37,20 +19,42 @@
   },
   {
     "model": "auth.user",
-    "pk": 4,
+    "pk": 3,
     "fields": {
       "password": "pbkdf2_sha256$1200000$PLtaQNvURusWduBVvecQOx$Hqi/foSU5xi03BV2odIyh3/if0TuC7FThdBClsAx77w=",
       "last_login": "2026-04-08T11:57:59.473Z",
       "is_superuser": false,
       "username": "fedor",
-      "first_name": "",
-      "last_name": "",
-      "email": "",
+      "first_name": "Fedor",
+      "last_name": "Pavlov",
+      "email": "fedor@mail.ru",
       "is_staff": false,
       "is_active": true,
       "date_joined": "2026-04-08T11:57:56.426Z",
       "groups": [],
       "user_permissions": []
+    }
+  },
+  {
+    "model": "account.profile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "fullName": "Tatsiana Semenovna Popova",
+      "email": "tanya_s@mail.ru",
+      "phone": "12345678910",
+      "avatar": "profiles/profile_2/avatar/аватар.webp"
+    }
+  },
+  {
+    "model": "account.profile",
+    "pk": 3,
+    "fields": {
+      "user": 3,
+      "fullName": "Fedor Pavlov",
+      "email": "fedor@mail.ru",
+      "phone": "+375291234567",
+      "avatar": "profiles/profile_3/avatar/2.avif"
     }
   }
 ]

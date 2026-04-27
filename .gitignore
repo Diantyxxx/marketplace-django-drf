@@ -59,6 +59,7 @@ cover/
 *.log
 local_settings.py
 diploma-backend/db.sqlite3
+diploma-backend/database/db.sqlite3
 db.sqlite3-journal
 
 # Flask stuff:
@@ -148,7 +149,7 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
+diploma-backend/.env
 .envrc
 .venv
 env/
@@ -214,3 +215,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+staticfiles/

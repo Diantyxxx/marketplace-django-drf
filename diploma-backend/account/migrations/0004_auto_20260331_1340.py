@@ -10,6 +10,8 @@ def create_admin(apps, schema_editor):
     if not User.objects.filter(username='admin').exists():
         user = User.objects.create(
             username='admin',
+            first_name='Yuliana',
+            last_name='Semenchuk',
             email='admin@example.com',
             password=make_password('admin'),
             is_staff=True,
@@ -17,9 +19,10 @@ def create_admin(apps, schema_editor):
         )
         Profile.objects.create(
             user=user,
-            fullName="Администратор",
-            email="admin@example.com",
-            phone="88002000600"
+            fullName='Администратор',
+            email='admin@example.com',
+            phone='88002000600',
+            avatar='profiles/profile_1/avatar/admin.png'
         )
 
 
