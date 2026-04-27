@@ -1,0 +1,12 @@
+[run]
+source = .
+omit =
+    */migrations/*
+    */.venv/*
+    manage.py
+    *settings.py
+
+[report]
+
+show_missing = True
+skip_covered = False

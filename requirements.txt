@@ -1,0 +1,20 @@
+asgiref==3.11.1
+coverage==7.13.5
+diploma-frontend @ file:./diploma-frontend/dist/diploma-frontend-0.6.tar.gz
+Django==6.0.4
+django-cleanup==9.0.0
+django-debug-toolbar==6.3.0
+django-stubs==6.0.3
+djangorestframework==3.17.1
+drf-spectacular==0.29.0
+flake8==7.3.0
+flake8-broken-line==1.0.0
+flake8-bugbear==25.11.29
+flake8-isort==7.0.0
+flake8-quotes==3.4.0
+gunicorn==25.3.0
+mypy==1.20.2
+pillow==12.2.0
+python-dotenv==1.2.2
+sqlparse==0.5.5
+whitenoise==6.12.0

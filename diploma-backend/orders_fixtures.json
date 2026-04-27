@@ -1,0 +1,145 @@
+[
+  {
+    "model": "orders.order",
+    "pk": 1,
+    "fields": {
+      "createdAt": "2026-04-13T17:04:24.732Z",
+      "user": 1,
+      "fullName": "Администратор",
+      "email": "admin@example.com",
+      "phone": "88002000600",
+      "city": "Москва",
+      "address": "ул.Тверская, 5/69",
+      "deliveryType": "ordinary",
+      "paymentType": "online",
+      "totalCost": "930.00",
+      "status": "payment_error",
+      "payment_error": "Превышен лимит операций"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 2,
+    "fields": {
+      "createdAt": "2026-04-13T17:07:40.364Z",
+      "user": 1,
+      "fullName": "Администратор",
+      "email": "admin@example.com",
+      "phone": "88002000600",
+      "city": "Гомель",
+      "address": "ул.Советская, 5/89",
+      "deliveryType": "express",
+      "paymentType": "someone",
+      "totalCost": "4120.00",
+      "status": "pending",
+      "payment_error": null
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 3,
+    "fields": {
+      "createdAt": "2026-04-13T17:14:57.608Z",
+      "user": 1,
+      "fullName": "Администратор",
+      "email": "admin@example.com",
+      "phone": "88002000600",
+      "city": "Пятигорск",
+      "address": "ул.Разина, 8/96",
+      "deliveryType": "free",
+      "paymentType": "online",
+      "totalCost": "2079.00",
+      "status": "accepted",
+      "payment_error": null
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 67,
+    "fields": {
+      "order": 1,
+      "product": 6,
+      "price": "180.00",
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 68,
+    "fields": {
+      "order": 1,
+      "product": 5,
+      "price": "550.00",
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 69,
+    "fields": {
+      "order": 2,
+      "product": 5,
+      "price": "550.00",
+      "count": 2
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 70,
+    "fields": {
+      "order": 2,
+      "product": 9,
+      "price": "740.00",
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 71,
+    "fields": {
+      "order": 2,
+      "product": 8,
+      "price": "890.00",
+      "count": 2
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 72,
+    "fields": {
+      "order": 3,
+      "product": 5,
+      "price": "550.00",
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 73,
+    "fields": {
+      "order": 3,
+      "product": 9,
+      "price": "740.00",
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderitem",
+    "pk": 74,
+    "fields": {
+      "order": 3,
+      "product": 19,
+      "price": "789.00",
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.deliverysettings",
+    "pk": 1,
+    "fields": {
+      "price_ordinary": "200.00",
+      "threshold_ordinary": "2000.00",
+      "price_express": "500.00"
+    }
+  }
+]
